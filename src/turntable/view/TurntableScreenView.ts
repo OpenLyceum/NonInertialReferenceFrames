@@ -4,7 +4,7 @@
  * A puck slides across a turntable, seen from the ground and from the turntable.
  */
 
-import { DerivedProperty } from "scenerystack/axon";
+import { DerivedProperty, Property } from "scenerystack/axon";
 import { Range } from "scenerystack/dot";
 import { type EmptySelfOptions, optionize } from "scenerystack/phet-core";
 import type { ScreenViewOptions } from "scenerystack/sim";
@@ -23,8 +23,6 @@ import { createVerdictProperty } from "./turntableDescriptions.js";
 
 const FORCE_SCALE = 8;
 const LEGEND_TEXT_WIDTH = 130;
-const LOW_SPEED_AXIS = { range: new Range(0, 4), tick: 1 };
-const HIGH_SPEED_AXIS = { range: new Range(0, 10), tick: 5 };
 
 export type TurntableScreenViewOptions = ScreenViewOptions;
 
@@ -80,8 +78,8 @@ export class TurntableScreenView extends FramesScreenView {
         createTrail(groundPositionProperty, colors.groundFrameColorProperty),
         createMoverNode(groundPositionProperty, timeProperty, DISK_TRANSFORM),
       ],
-      diskContents: [
-        createTrail(diskPositionProperty, colors.movingFrameColorProperty),
+      diskContents: [createTrail(diskPositionProperty, colors.movingFrameColorProperty)],
+      diskOverlay: [
         createArrow(centrifugalProperty, colors.centrifugalColorProperty),
         createArrow(coriolisProperty, colors.coriolisColorProperty),
         createMoverNode(diskPositionProperty, timeProperty, DISK_TRANSFORM),
@@ -123,15 +121,7 @@ export class TurntableScreenView extends FramesScreenView {
             },
           ],
           durationProperty: new DerivedProperty([slideProperty], (slide) => slide.exitTime),
-          valueAxisProperty: new DerivedProperty([slideProperty], (slide) => {
-            // On the turntable the puck is fastest at one end of its path.
-            const fastest = Math.max(
-              slide.groundVelocity.magnitude,
-              slide.launchVelocity.magnitude,
-              slide.diskVelocityAt(slide.exitTime).magnitude,
-            );
-            return fastest <= LOW_SPEED_AXIS.range.max ? LOW_SPEED_AXIS : HIGH_SPEED_AXIS;
-          }),
+          valueAxisProperty: new Property({ range: new Range(0, 5), tick: 1 }),
         },
         createPlacesResponse: () => describePuckPlace(slideProperty.value, timeProperty.value),
         createFinishedResponse: () => verdictProperty.value,

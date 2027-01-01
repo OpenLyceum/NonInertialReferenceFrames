@@ -71,13 +71,16 @@ export const TRAIN_SPEED_DEFAULT = 4;
 /** Radius of the turntable (m). */
 export const DISK_RADIUS = 2;
 
-/** Rotation rate, positive counterclockwise (revolutions per minute). */
-export const ROTATION_RANGE = new Range(-20, 20);
+/**
+ * Rotation rate, positive counterclockwise (revolutions per minute). If it were much
+ * faster, a slow puck launched from the edge would be carried off almost at once.
+ */
+export const ROTATION_RANGE = new Range(-12, 12);
 export const ROTATION_DEFAULT = 10;
 export const ROTATION_STEP = 2;
 
 /** Launch speed of the puck, measured on the turntable (m/s). */
-export const PUCK_SPEED_RANGE = new Range(0.5, 3);
+export const PUCK_SPEED_RANGE = new Range(1, 3);
 export const PUCK_SPEED_DEFAULT = 1.5;
 export const PUCK_SPEED_STEP = 0.5;
 

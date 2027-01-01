@@ -40,9 +40,9 @@ turntable, which turns at angular velocity ω, two forces (per kilogram) account
 | Speed of the train at the release | m/s | 0 to 8 |
 | Height of the fall | m | 2.2 (0.67 s) |
 | Radius of the turntable | m | 2 |
-| Rotation, Turntable screen | revolutions per minute | −20 to 20 |
+| Rotation, Turntable screen | revolutions per minute | −12 to 12 |
 | Rotation, Target screen | revolutions per minute | −10 to 10 |
-| Launch speed on the turntable | m/s | 0.5 to 3 |
+| Launch speed on the turntable | m/s | 1 to 3 |
 | Throw speed on the turntable | m/s | 1.5 to 4 |
 | Aim, from the direction of the receiver | degrees | −60 to 60 |
 

@@ -74,7 +74,8 @@ export type DiskViewsSpec = {
   readonly createDiskContents: (isGroundView: boolean) => Node[];
   readonly groundContents: Node[];
   readonly diskContents: Node[];
-  readonly diskHandles?: Node[];
+  /** Drawn over the frame of the view from the turntable, and not clipped. */
+  readonly diskOverlay?: Node[];
   readonly groundLegend?: Node;
   readonly diskLegend?: Node;
 };
@@ -101,7 +102,7 @@ export function createDiskViews(spec: DiskViewsSpec): Node[] {
     title: strings.seenFromTurntableStringProperty,
     color: NonInertialReferenceFramesColors.movingFrameColorProperty,
     contents: [turningGround, createDisk(), ...spec.createDiskContents(false), ...spec.diskContents],
-    ...(spec.diskHandles ? { handles: spec.diskHandles } : {}),
+    ...(spec.diskOverlay ? { overlay: spec.diskOverlay } : {}),
     ...(spec.diskLegend ? { legend: spec.diskLegend } : {}),
   });
   diskView.x = SIZE + GAP;

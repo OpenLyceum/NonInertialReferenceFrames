@@ -22,8 +22,8 @@ export type WindowSpec = {
   readonly originY: number;
   /** Clipped to the frame, back to front. */
   readonly contents: Node[];
-  /** Drawn over the frame, at the same origin, because they may be focused. */
-  readonly handles?: Node[];
+  /** Drawn over the frame and not clipped, at the same origin: things to drag, and arrows. */
+  readonly overlay?: Node[];
   /** Explains arrows; placed in the lower left corner. */
   readonly legend?: Node;
 };
@@ -43,7 +43,7 @@ export class WindowNode extends Node {
           children: [new Node({ ...at, children: spec.contents })],
         }),
         new Rectangle(0, 0, width, height, { stroke: spec.color, lineWidth: 1.5, pickable: false }),
-        new Node({ ...at, children: spec.handles ?? [] }),
+        new Node({ ...at, children: spec.overlay ?? [] }),
       ],
     });
     super({

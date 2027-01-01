@@ -1,5 +1,10 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { ROTATION_RANGE, ROTATION_STEP } from "../../../src/NonInertialReferenceFramesConstants.js";
+import {
+  PUCK_SPEED_RANGE,
+  PUCK_SPEED_STEP,
+  ROTATION_RANGE,
+  ROTATION_STEP,
+} from "../../../src/NonInertialReferenceFramesConstants.js";
 import { type LaunchPlace, TurntableModel } from "../../../src/turntable/model/TurntableModel.js";
 
 describe("TurntableModel", () => {
@@ -11,7 +16,7 @@ describe("TurntableModel", () => {
   it("names the side to which the path on the turntable first bends", () => {
     for (const place of ["center", "edge"] satisfies LaunchPlace[]) {
       model.launchPlaceProperty.value = place;
-      for (const speed of [0.5, 1.5, 3]) {
+      for (const speed of [1, 1.5, 3]) {
         model.speedProperty.value = speed;
         for (let rpm = ROTATION_RANGE.min; rpm <= ROTATION_RANGE.max; rpm += ROTATION_STEP) {
           model.rotationProperty.value = rpm;
@@ -27,13 +32,22 @@ describe("TurntableModel", () => {
     }
   });
 
-  it("always lets the puck leave within a few seconds", () => {
+  it("gives every launch a path long enough to see, that ends within a few seconds", () => {
     for (const place of ["center", "edge"] satisfies LaunchPlace[]) {
       model.launchPlaceProperty.value = place;
-      model.speedProperty.value = 0.5;
-      for (const rpm of [-20, 0, 20]) {
-        model.rotationProperty.value = rpm;
-        expect(model.slideProperty.value.exitTime).toBeLessThanOrEqual(8);
+      for (let speed = PUCK_SPEED_RANGE.min; speed <= PUCK_SPEED_RANGE.max; speed += PUCK_SPEED_STEP) {
+        model.speedProperty.value = speed;
+        for (let rpm = ROTATION_RANGE.min; rpm <= ROTATION_RANGE.max; rpm += ROTATION_STEP) {
+          model.rotationProperty.value = rpm;
+          const slide = model.slideProperty.value;
+          expect(slide.exitTime).toBeLessThan(4.01);
+          const reach = Math.max(
+            ...[0.25, 0.5, 0.75, 1].map((f) => slide.diskPositionAt(f * slide.exitTime).distance(slide.start)),
+          );
+          expect(reach, `${place}, ${speed} m/s, ${rpm} rpm`).toBeGreaterThan(0.13);
+          // The whole path fits the speed graph.
+          expect(slide.diskVelocityAt(slide.exitTime).magnitude).toBeLessThan(5);
+        }
       }
     }
   });

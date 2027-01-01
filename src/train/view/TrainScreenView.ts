@@ -25,7 +25,7 @@ const WINDOW_GAP = 8;
 /** Place of the release in the platform view, leaving room for the train to move forward (pixels). */
 const PLATFORM_ORIGIN_X = 210;
 const DOT_INTERVAL = 0.1;
-const FORCE_SCALE = 5;
+const FORCE_SCALE = 4;
 
 export type TrainScreenViewOptions = ScreenViewOptions;
 
@@ -91,8 +91,8 @@ export class TrainScreenView extends FramesScreenView {
         createPlatformNode(),
         movingCarriage,
         ...createMotion(platformPositionProperty, colors.groundFrameColorProperty),
-        createArrow(platformPositionProperty, gravityProperty, colors.gravityColorProperty),
       ],
+      overlay: [createArrow(platformPositionProperty, gravityProperty, colors.gravityColorProperty)],
       legend: createLegend([gravityEntry], model.showForcesProperty, 60),
     });
     const trainView = new WindowNode({
@@ -104,6 +104,8 @@ export class TrainScreenView extends FramesScreenView {
         movingPlatform,
         createCarriageNode(accelerationProperty, model.showPlumbLineProperty),
         ...createMotion(carriagePositionProperty, colors.movingFrameColorProperty),
+      ],
+      overlay: [
         createArrow(carriagePositionProperty, gravityProperty, colors.gravityColorProperty),
         createArrow(carriagePositionProperty, inertialForceProperty, colors.inertialForceColorProperty),
       ],

@@ -134,7 +134,7 @@ export class TargetScreenView extends FramesScreenView {
         createMoverNode(groundPositionProperty, timeProperty, DISK_TRANSFORM),
       ],
       diskContents: [createPredictedPathNode(predictedPathProperty)],
-      diskHandles: [
+      diskOverlay: [
         receiver,
         new Node({
           pickable: false,

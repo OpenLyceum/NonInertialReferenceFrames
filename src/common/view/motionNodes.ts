@@ -101,7 +101,7 @@ export function createForceArrow(
       arrow.setTailAndTip(tail.x, tail.y, tail.x + force.x, tail.y - force.y);
     }
   });
-  return new Node({ children: [arrow] });
+  return new Node({ children: [arrow], pickable: false });
 }
 
 export function createLegend(

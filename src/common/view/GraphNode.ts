@@ -21,7 +21,7 @@ const CHART_WIDTH = PLAY_AREA_WIDTH - LEFT_MARGIN;
 const CHART_HEIGHT = 84;
 const SAMPLES = 120;
 /** From the bottom of the chart down to the name of its time axis. */
-const TIME_LABEL_DROP = 15;
+const TIME_LABEL_DROP = 19;
 
 const TICK_LABEL_OPTIONS = { font: FONTS.SMALL, fill: NonInertialReferenceFramesColors.textColorProperty };
 
@@ -110,7 +110,7 @@ export class GraphNode extends Node {
           new Text(toFixed(i * tick, tick === 0.25 ? 2 : 1), {
             ...TICK_LABEL_OPTIONS,
             centerX: x,
-            top: CHART_HEIGHT + 2,
+            top: CHART_HEIGHT + 6,
           }),
         );
       }
