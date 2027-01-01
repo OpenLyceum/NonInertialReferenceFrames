@@ -9,11 +9,20 @@
  * tests below using forceGC().
  */
 
-// seed:leak-imports:start
+import { NumberProperty } from "scenerystack/axon";
+import { ChoiceCheck } from "../src/common/model/ChoiceCheck.js";
+import { RunClock } from "../src/common/model/RunClock.js";
 import { TimeModel } from "../src/common/TimeModel.js";
-// seed:leak-imports:end
+import { TargetModel } from "../src/target/model/TargetModel.js";
+import { TrainModel } from "../src/train/model/TrainModel.js";
+import { TurntableModel } from "../src/turntable/model/TurntableModel.js";
 import { describeDisposalLeaks } from "./helpers/memoryLeak.js";
 
-// seed:leak-cases:start
-describeDisposalLeaks([{ name: "TimeModel", create: () => new TimeModel(), idempotentDispose: true }]);
-// seed:leak-cases:end
+describeDisposalLeaks([
+  { name: "TimeModel", create: () => new TimeModel(), idempotentDispose: true },
+  { name: "ChoiceCheck", create: () => new ChoiceCheck<string>("a") },
+  { name: "RunClock", create: () => new RunClock(new NumberProperty(1)) },
+  { name: "TrainModel", create: () => new TrainModel() },
+  { name: "TurntableModel", create: () => new TurntableModel() },
+  { name: "TargetModel", create: () => new TargetModel() },
+]);

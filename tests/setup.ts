@@ -275,7 +275,7 @@ const soakLocales = soak
 
 init({
   // Must match the package.json "name" (and the name in src/init.ts).
-  name: "scenerystack-template",
+  name: "non-inertial-reference-frames",
   version: "1.0.0-test",
   brand: "made-with-scenerystack",
   locale: "en",

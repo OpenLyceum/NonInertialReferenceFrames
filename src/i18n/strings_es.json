@@ -1,27 +1,149 @@
 {
-  "title": "Plantilla de Simulación",
+  "title": "Sistemas de referencia no inerciales",
   "screens": {
-    "sim": "Simulación"
+    "train": "Tren",
+    "turntable": "Plataforma giratoria",
+    "target": "Blanco"
+  },
+  "common": {
+    "correct": "Sí.",
+    "incorrect": "No del todo.",
+    "seenFromGround": "Visto desde el suelo",
+    "seenFromTurntable": "Visto desde la plataforma giratoria",
+    "ground": "Suelo",
+    "turntable": "Plataforma giratoria",
+    "rotation": "Rotación",
+    "rotationNote": "La rotación positiva es antihoraria.",
+    "centrifugal": "Fuerza centrífuga",
+    "coriolis": "Fuerza de Coriolis",
+    "speedPattern": "{{value}} m/s",
+    "rotationPattern": "{{value}} rpm",
+    "time": "Tiempo (s)"
+  },
+  "train": {
+    "seenFromPlatform": "Visto desde el andén",
+    "seenFromTrain": "Visto desde el tren",
+    "platform": "Andén",
+    "train": "Tren",
+    "acceleration": "Aceleración del tren",
+    "accelerationPattern": "{{value}} m/s²",
+    "speed": "Velocidad al soltar",
+    "question": "En el tren, la pelota cae:",
+    "behind": "detrás del punto de suelta",
+    "below": "justo debajo",
+    "ahead": "delante",
+    "instructions": "Haz tu predicción y pulsa reproducir para soltar la pelota.",
+    "showForces": "Fuerzas sobre la pelota",
+    "showPlumbLine": "Plomada colgante",
+    "gravity": "Gravedad",
+    "inertialForce": "Fuerza de inercia",
+    "graphTitle": "Velocidad de la pelota hacia delante (m/s)",
+    "landsBehindPattern": "La pelota cae {{distance}} m detrás del punto de suelta. Durante la caída, la velocidad del tren cambia en {{change}} m/s. Respecto al andén, la velocidad de la pelota hacia delante no cambia.",
+    "landsAheadPattern": "La pelota cae {{distance}} m delante del punto de suelta. Durante la caída, la velocidad del tren cambia en {{change}} m/s. Respecto al andén, la velocidad de la pelota hacia delante no cambia.",
+    "landsBelow": "La pelota cae justo debajo del punto de suelta. La velocidad del tren es constante, así que el tren y la pelota avanzan juntos."
+  },
+  "turntable": {
+    "launchFrom": "Lanzar el disco desde:",
+    "center": "el centro, hacia fuera",
+    "edge": "el borde, hacia el centro",
+    "speed": "Velocidad inicial",
+    "question": "En la plataforma, primero se desvía:",
+    "left": "a su izquierda",
+    "straight": "a ningún lado",
+    "right": "a su derecha",
+    "instructions": "Haz tu predicción y pulsa reproducir para lanzar el disco.",
+    "showForces": "Fuerzas sobre el disco",
+    "showMark": "Marca en la plataforma",
+    "noForce": "Ninguna fuerza horizontal",
+    "graphTitle": "Rapidez del disco (m/s)",
+    "veersRightPattern": "El disco se desvía a su derecha, porque la plataforma gira bajo él en sentido antihorario. Visto desde el suelo, va en línea recta a {{speed}} m/s constantes.",
+    "veersLeftPattern": "El disco se desvía a su izquierda, porque la plataforma gira bajo él en sentido horario. Visto desde el suelo, va en línea recta a {{speed}} m/s constantes.",
+    "goesStraight": "La plataforma está en reposo, así que el disco va en línea recta en ambas vistas."
+  },
+  "target": {
+    "aim": "Dirección",
+    "aimPattern": "{{value}}°",
+    "aimNote": "La dirección se mide desde la del receptor. El sentido positivo es antihorario.",
+    "speed": "Velocidad de tiro",
+    "countedForces": "La predicción incluye:",
+    "instructions": "Apunta la trayectoria prevista al receptor y pulsa reproducir para lanzar.",
+    "thrower": "Lanzador",
+    "receiver": "Receptor",
+    "predictedPath": "Trayectoria prevista",
+    "graphTitle": "Distancia del lugar previsto al disco (m)",
+    "caught": "¡Atrapado!",
+    "missedPattern": "Fallado. El disco no se acercó a menos de {{distance}} m.",
+    "matched": "Siguió la predicción, que incluía ambas fuerzas de inercia.",
+    "leftOutBoth": "Se apartó de la predicción, que no incluía ninguna fuerza de inercia.",
+    "leftOutCentrifugal": "Se apartó de la predicción, que no incluía la fuerza centrífuga.",
+    "leftOutCoriolis": "Se apartó de la predicción, que no incluía la fuerza de Coriolis.",
+    "atRest": "La plataforma está en reposo, así que ambas fuerzas de inercia son nulas."
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "resetAllHelp": "Devuelve esta pantalla a su estado inicial.",
+      "resetAll": "Pantalla reiniciada.",
+      "stepBack": "Retroceder un paso",
+      "timePattern": "{{time}} s.",
+      "puckPlacePattern": "Visto desde el suelo, el disco está en {{groundX}}, {{groundY}} m. Visto desde la plataforma, está en {{diskX}}, {{diskY}} m.",
+      "puckWaiting": "El disco espera a ser lanzado.",
+      "puckMoving": "El disco está en camino.",
+      "rotationHelp": "Ajusta la rapidez de giro de la plataforma. El sentido positivo es antihorario."
+    },
+    "train": {
       "screenSummary": {
-        "playArea": "El área de juego muestra el contenido principal de la simulación.",
-        "controlArea": "El área de control tiene un botón Restablecer todo que devuelve la simulación a su estado inicial.",
-        "interactionHint": "Explora la simulación interactuando con sus controles."
+        "playArea": "El área de juego muestra una pelota que cae dentro de un tren, vista desde el andén y desde el tren, con una gráfica de su velocidad hacia delante en ambos.",
+        "controlArea": "El área de control tiene la aceleración y la velocidad del tren, una predicción de dónde cae la pelota y opciones para mostrar fuerzas y una plomada.",
+        "interactionHint": "Predice dónde cae la pelota y pulsa reproducir."
       },
-      "currentDetails": "La simulación está en su estado inicial.",
+      "currentDetailsPattern": "La aceleración del tren es {{acceleration}} m/s² y su velocidad al soltar la pelota es {{speed}} m/s. {{state}}",
+      "waiting": "La pelota espera a que la suelten.",
+      "falling": "La pelota está cayendo.",
+      "ballPlacePattern": "La pelota está a {{height}} m del piso. Desde que se soltó, ha avanzado {{platform}} m respecto al andén y {{train}} m respecto al tren.",
       "controls": {
-        "exampleControl": "Control de ejemplo",
-        "resetAllHelp": "Devuelve la simulación a su estado inicial."
+        "accelerationHelp": "Positiva si el tren acelera, negativa si frena.",
+        "speedHelp": "Ajusta la velocidad del tren al soltar la pelota.",
+        "questionHelp": "Tu predicción queda fijada al soltar la pelota.",
+        "showForcesHelp": "Dibuja la gravedad en ambas vistas y la fuerza de inercia en el tren.",
+        "showPlumbLineHelp": "Cuelga un peso de un hilo en el techo del tren."
+      }
+    },
+    "turntable": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra un disco que se desliza por una plataforma giratoria, visto desde el suelo y desde la plataforma, con una gráfica de su rapidez en ambos.",
+        "controlArea": "El área de control tiene la rotación, el lanzamiento, una predicción de hacia dónde se desvía el disco y opciones para mostrar fuerzas y la marca que deja.",
+        "interactionHint": "Predice hacia dónde se desvía el disco y pulsa reproducir. Después invierte la rotación."
+      },
+      "currentDetailsPattern": "La plataforma gira a {{rotation}} revoluciones por minuto. El sentido positivo es antihorario. El disco se lanza desde {{place}}, a {{speed}} m/s. {{state}}",
+      "controls": {
+        "launchFromHelp": "Elige dónde empieza el disco y hacia dónde va.",
+        "speedHelp": "Ajusta la velocidad inicial, medida en la plataforma.",
+        "questionHelp": "Tu predicción queda fijada al lanzar el disco.",
+        "showForcesHelp": "Dibuja las fuerzas centrífuga y de Coriolis vistas desde la plataforma. Vistas desde el suelo no hay ninguna.",
+        "showMarkHelp": "Dibuja, en la vista desde el suelo, la línea que dejaría un disco entintado."
+      }
+    },
+    "target": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra a dos personas en una plataforma giratoria, un lanzador y un receptor, vistos desde el suelo y desde la plataforma. Una línea discontinua muestra la trayectoria prevista del disco. Una gráfica muestra cuánto se aparta el disco de ella.",
+        "controlArea": "El área de control tiene la rotación, la dirección y la velocidad del tiro, y las fuerzas que incluye la predicción.",
+        "interactionHint": "Lanza primero directo al receptor. Después añade fuerzas a la predicción y vuelve a apuntar."
+      },
+      "currentDetailsPattern": "La plataforma gira a {{rotation}} revoluciones por minuto. El sentido positivo es antihorario. El receptor está en {{x}}, {{y}} m. La dirección es de {{aim}} grados desde el receptor, a {{speed}} m/s. {{prediction}} {{state}}",
+      "predictionDistancePattern": "La trayectoria prevista pasa a {{distance}} m del receptor.",
+      "controls": {
+        "receiverHelp": "Mueve con las teclas de flecha. Mantén Mayús para pasos más pequeños.",
+        "aimHelp": "Gira el tiro respecto a la dirección del receptor.",
+        "speedHelp": "Ajusta la velocidad del tiro, medida en la plataforma.",
+        "centrifugalHelp": "Incluye la fuerza centrífuga en la trayectoria prevista.",
+        "coriolisHelp": "Incluye la fuerza de Coriolis en la trayectoria prevista."
       },
       "responses": {
-        "resetAll": "La simulación se ha restablecido a su estado inicial."
+        "receiverMovedPattern": "Receptor en {{x}}, {{y}} m."
       }
     }
   },
   "preferences": {
-    "title": "Simulación",
-    "exampleToggle": "Ejemplo de alternancia"
+    "title": "Simulación"
   }
 }

@@ -22,23 +22,34 @@ import "./brand.js";
 import { onReadyToLaunch, PreferencesModel, Sim } from "scenerystack/sim";
 import { Tandem } from "scenerystack/tandem";
 import { StringManager } from "./i18n/StringManager.js";
-import { SimPreferencesModel } from "./preferences/SimPreferencesModel.js";
-import { SimPreferencesNode } from "./preferences/SimPreferencesNode.js";
-import SimColors from "./SimColors.js";
-import { SimScreen } from "./sim-screen/SimScreen.js";
+import NonInertialReferenceFramesColors from "./NonInertialReferenceFramesColors.js";
+import { NonInertialReferenceFramesPreferencesModel } from "./preferences/NonInertialReferenceFramesPreferencesModel.js";
+import { NonInertialReferenceFramesPreferencesNode } from "./preferences/NonInertialReferenceFramesPreferencesNode.js";
+import { TargetScreen } from "./target/TargetScreen.js";
+import { TrainScreen } from "./train/TrainScreen.js";
+import { TurntableScreen } from "./turntable/TurntableScreen.js";
 
 onReadyToLaunch(() => {
   const stringManager = StringManager.getInstance();
 
-  // Simulation-specific preferences; initial values come from simQueryParameters.
-  const simPreferences = new SimPreferencesModel(Tandem.ROOT.createTandem("preferences"));
+  // Simulation-specific preferences; initial values come from nonInertialReferenceFramesQueryParameters.
+  const simPreferences = new NonInertialReferenceFramesPreferencesModel(Tandem.ROOT.createTandem("preferences"));
 
   const screens = [
-    new SimScreen({
-      // The screen name Property updates automatically when the locale changes
-      name: stringManager.getScreenNames().simStringProperty,
-      tandem: Tandem.ROOT.createTandem("simScreen"),
-      backgroundColorProperty: SimColors.backgroundColorProperty,
+    new TrainScreen({
+      name: stringManager.getScreenNames().trainStringProperty,
+      tandem: Tandem.ROOT.createTandem("trainScreen"),
+      backgroundColorProperty: NonInertialReferenceFramesColors.backgroundColorProperty,
+    }),
+    new TurntableScreen({
+      name: stringManager.getScreenNames().turntableStringProperty,
+      tandem: Tandem.ROOT.createTandem("turntableScreen"),
+      backgroundColorProperty: NonInertialReferenceFramesColors.backgroundColorProperty,
+    }),
+    new TargetScreen({
+      name: stringManager.getScreenNames().targetStringProperty,
+      tandem: Tandem.ROOT.createTandem("targetScreen"),
+      backgroundColorProperty: NonInertialReferenceFramesColors.backgroundColorProperty,
     }),
   ];
 
@@ -54,7 +65,7 @@ onReadyToLaunch(() => {
       simulationOptions: {
         customPreferences: [
           {
-            createContent: (tandem: Tandem) => new SimPreferencesNode(simPreferences, tandem),
+            createContent: (tandem: Tandem) => new NonInertialReferenceFramesPreferencesNode(simPreferences, tandem),
           },
         ],
       },

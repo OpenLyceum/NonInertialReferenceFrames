@@ -1,6 +1,6 @@
-# Credits — SceneryStackTemplate
+# Credits — Non-Inertial Reference Frames
 
-Reusable SceneryStack simulation template (one or N screens) with Vite, TypeScript, Biome, PWA support, and i18n scaffolding.
+An original OpenLyceum simulation of motion seen from the ground, from an accelerating train, and from a turntable.
 
 ## License
 

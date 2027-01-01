@@ -1,27 +1,149 @@
 {
-  "title": "Modèle de Simulation",
+  "title": "Référentiels non inertiels",
   "screens": {
-    "sim": "Simulation"
+    "train": "Train",
+    "turntable": "Plateau tournant",
+    "target": "Cible"
+  },
+  "common": {
+    "correct": "Oui.",
+    "incorrect": "Pas tout à fait.",
+    "seenFromGround": "Vu du sol",
+    "seenFromTurntable": "Vu du plateau tournant",
+    "ground": "Sol",
+    "turntable": "Plateau tournant",
+    "rotation": "Rotation",
+    "rotationNote": "La rotation positive est dans le sens antihoraire.",
+    "centrifugal": "Force centrifuge",
+    "coriolis": "Force de Coriolis",
+    "speedPattern": "{{value}} m/s",
+    "rotationPattern": "{{value}} tr/min",
+    "time": "Temps (s)"
+  },
+  "train": {
+    "seenFromPlatform": "Vu du quai",
+    "seenFromTrain": "Vu du train",
+    "platform": "Quai",
+    "train": "Train",
+    "acceleration": "Accélération du train",
+    "accelerationPattern": "{{value}} m/s²",
+    "speed": "Vitesse au lâcher",
+    "question": "Dans le train, la balle tombe :",
+    "behind": "derrière le point de lâcher",
+    "below": "juste en dessous",
+    "ahead": "devant",
+    "instructions": "Faites une prédiction, puis appuyez sur lecture pour lâcher la balle.",
+    "showForces": "Forces sur la balle",
+    "showPlumbLine": "Fil à plomb suspendu",
+    "gravity": "Gravité",
+    "inertialForce": "Force d'inertie",
+    "graphTitle": "Vitesse de la balle vers l'avant (m/s)",
+    "landsBehindPattern": "La balle tombe {{distance}} m derrière le point de lâcher. Pendant la chute, la vitesse du train change de {{change}} m/s. Par rapport au quai, la vitesse de la balle vers l'avant ne change pas.",
+    "landsAheadPattern": "La balle tombe {{distance}} m devant le point de lâcher. Pendant la chute, la vitesse du train change de {{change}} m/s. Par rapport au quai, la vitesse de la balle vers l'avant ne change pas.",
+    "landsBelow": "La balle tombe juste sous le point de lâcher. La vitesse du train est constante : le train et la balle avancent ensemble."
+  },
+  "turntable": {
+    "launchFrom": "Lancer le palet depuis :",
+    "center": "le centre, vers l'extérieur",
+    "edge": "le bord, vers le centre",
+    "speed": "Vitesse de lancement",
+    "question": "Sur le plateau, il dévie d'abord :",
+    "left": "vers sa gauche",
+    "straight": "d'aucun côté",
+    "right": "vers sa droite",
+    "instructions": "Faites une prédiction, puis appuyez sur lecture pour lancer le palet.",
+    "showForces": "Forces sur le palet",
+    "showMark": "Trace laissée sur le plateau",
+    "noForce": "Aucune force horizontale",
+    "graphTitle": "Vitesse du palet (m/s)",
+    "veersRightPattern": "Le palet dévie vers sa droite, car le plateau tourne sous lui dans le sens antihoraire. Vu du sol, il va tout droit à {{speed}} m/s, sans changer de vitesse.",
+    "veersLeftPattern": "Le palet dévie vers sa gauche, car le plateau tourne sous lui dans le sens horaire. Vu du sol, il va tout droit à {{speed}} m/s, sans changer de vitesse.",
+    "goesStraight": "Le plateau est immobile : le palet va tout droit dans les deux vues."
+  },
+  "target": {
+    "aim": "Visée",
+    "aimPattern": "{{value}}°",
+    "aimNote": "La visée se mesure depuis la direction du receveur. Le sens positif est antihoraire.",
+    "speed": "Vitesse du lancer",
+    "countedForces": "La prédiction inclut :",
+    "instructions": "Dirigez la trajectoire prévue vers le receveur, puis appuyez sur lecture pour lancer.",
+    "thrower": "Lanceur",
+    "receiver": "Receveur",
+    "predictedPath": "Trajectoire prévue",
+    "graphTitle": "Distance entre la position prévue et le palet (m)",
+    "caught": "Attrapé !",
+    "missedPattern": "Manqué. Le palet ne s'est pas approché à moins de {{distance}} m.",
+    "matched": "Il a suivi la prédiction, qui incluait les deux forces d'inertie.",
+    "leftOutBoth": "Il s'est écarté de la prédiction, qui n'incluait aucune force d'inertie.",
+    "leftOutCentrifugal": "Il s'est écarté de la prédiction, qui n'incluait pas la force centrifuge.",
+    "leftOutCoriolis": "Il s'est écarté de la prédiction, qui n'incluait pas la force de Coriolis.",
+    "atRest": "Le plateau est immobile : les deux forces d'inertie sont nulles."
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "resetAllHelp": "Ramène cet écran à son état de départ.",
+      "resetAll": "Écran réinitialisé.",
+      "stepBack": "Reculer d'un pas",
+      "timePattern": "{{time}} s.",
+      "puckPlacePattern": "Vu du sol, le palet est à {{groundX}}, {{groundY}} m. Vu du plateau, il est à {{diskX}}, {{diskY}} m.",
+      "puckWaiting": "Le palet attend d'être lancé.",
+      "puckMoving": "Le palet est en route.",
+      "rotationHelp": "Règle la vitesse de rotation du plateau. Le sens positif est antihoraire."
+    },
+    "train": {
       "screenSummary": {
-        "playArea": "La zone de jeu affiche le contenu principal de la simulation.",
-        "controlArea": "La zone de contrôle comporte un bouton Tout réinitialiser qui ramène la simulation à son état initial.",
-        "interactionHint": "Explorez la simulation en interagissant avec ses commandes."
+        "playArea": "La zone de jeu montre une balle qui tombe dans un train, vue du quai et vue du train, avec un graphique de sa vitesse vers l'avant dans les deux cas.",
+        "controlArea": "La zone de contrôle contient l'accélération et la vitesse du train, une prédiction du point de chute de la balle et des options pour montrer les forces et un fil à plomb.",
+        "interactionHint": "Prédisez où tombe la balle, puis lancez la lecture."
       },
-      "currentDetails": "La simulation est dans son état initial.",
+      "currentDetailsPattern": "L'accélération du train est de {{acceleration}} m/s² et sa vitesse au lâcher est de {{speed}} m/s. {{state}}",
+      "waiting": "La balle attend d'être lâchée.",
+      "falling": "La balle tombe.",
+      "ballPlacePattern": "La balle est à {{height}} m du plancher. Depuis le lâcher, elle a avancé de {{platform}} m par rapport au quai et de {{train}} m par rapport au train.",
       "controls": {
-        "exampleControl": "Contrôle d'exemple",
-        "resetAllHelp": "Ramène la simulation à son état initial."
+        "accelerationHelp": "Positive si le train accélère, négative s'il ralentit.",
+        "speedHelp": "Règle la vitesse du train au moment du lâcher.",
+        "questionHelp": "Votre prédiction est enregistrée au moment du lâcher.",
+        "showForcesHelp": "Dessine la gravité dans les deux vues et la force d'inertie dans le train.",
+        "showPlumbLineHelp": "Suspend un poids à un fil au plafond du train."
+      }
+    },
+    "turntable": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre un palet qui glisse sur un plateau tournant, vu du sol et vu du plateau, avec un graphique de sa vitesse dans les deux cas.",
+        "controlArea": "La zone de contrôle contient la rotation, le lancement, une prédiction du côté où dévie le palet et des options pour montrer les forces et la trace du palet.",
+        "interactionHint": "Prédisez de quel côté dévie le palet, puis lancez la lecture. Inversez ensuite la rotation."
+      },
+      "currentDetailsPattern": "Le plateau tourne à {{rotation}} tours par minute. Le sens positif est antihoraire. Le palet est lancé depuis {{place}}, à {{speed}} m/s. {{state}}",
+      "controls": {
+        "launchFromHelp": "Choisit le départ du palet et sa direction.",
+        "speedHelp": "Règle la vitesse de lancement, mesurée sur le plateau.",
+        "questionHelp": "Votre prédiction est enregistrée au moment du lancement.",
+        "showForcesHelp": "Dessine les forces centrifuge et de Coriolis vues du plateau. Vu du sol, il n'y en a aucune.",
+        "showMarkHelp": "Dessine, dans la vue du sol, la ligne que laisserait un palet encré."
+      }
+    },
+    "target": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre deux personnes sur un plateau tournant, un lanceur et un receveur, vus du sol et vus du plateau. Une ligne pointillée montre la trajectoire prévue du palet. Un graphique montre de combien le palet s'en écarte.",
+        "controlArea": "La zone de contrôle contient la rotation, la visée et la vitesse du lancer, et les forces incluses dans la prédiction.",
+        "interactionHint": "Lancez d'abord droit vers le receveur. Ajoutez ensuite des forces à la prédiction et visez de nouveau."
+      },
+      "currentDetailsPattern": "Le plateau tourne à {{rotation}} tours par minute. Le sens positif est antihoraire. Le receveur est à {{x}}, {{y}} m. La visée est de {{aim}} degrés par rapport au receveur, à {{speed}} m/s. {{prediction}} {{state}}",
+      "predictionDistancePattern": "La trajectoire prévue passe à {{distance}} m du receveur.",
+      "controls": {
+        "receiverHelp": "Déplacez avec les flèches. Maintenez Maj pour des pas plus petits.",
+        "aimHelp": "Tourne le lancer par rapport à la direction du receveur.",
+        "speedHelp": "Règle la vitesse du lancer, mesurée sur le plateau.",
+        "centrifugalHelp": "Inclut la force centrifuge dans la trajectoire prévue.",
+        "coriolisHelp": "Inclut la force de Coriolis dans la trajectoire prévue."
       },
       "responses": {
-        "resetAll": "La simulation a été réinitialisée à son état initial."
+        "receiverMovedPattern": "Receveur à {{x}}, {{y}} m."
       }
     }
   },
   "preferences": {
-    "title": "Simulation",
-    "exampleToggle": "Exemple de bascule"
+    "title": "Simulation"
   }
 }

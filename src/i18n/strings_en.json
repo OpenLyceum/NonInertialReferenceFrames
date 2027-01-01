@@ -1,27 +1,149 @@
 {
-  "title": "SceneryStack Template",
+  "title": "Non-Inertial Reference Frames",
   "screens": {
-    "sim": "Sim"
+    "train": "Train",
+    "turntable": "Turntable",
+    "target": "Target"
+  },
+  "common": {
+    "correct": "Yes.",
+    "incorrect": "Not quite.",
+    "seenFromGround": "Seen from the ground",
+    "seenFromTurntable": "Seen from the turntable",
+    "ground": "Ground",
+    "turntable": "Turntable",
+    "rotation": "Rotation",
+    "rotationNote": "Positive rotation is counterclockwise.",
+    "centrifugal": "Centrifugal force",
+    "coriolis": "Coriolis force",
+    "speedPattern": "{{value}} m/s",
+    "rotationPattern": "{{value}} rpm",
+    "time": "Time (s)"
+  },
+  "train": {
+    "seenFromPlatform": "Seen from the platform",
+    "seenFromTrain": "Seen from the train",
+    "platform": "Platform",
+    "train": "Train",
+    "acceleration": "Train acceleration",
+    "accelerationPattern": "{{value}} m/s²",
+    "speed": "Speed at release",
+    "question": "In the train, the ball lands:",
+    "behind": "behind the release point",
+    "below": "right below it",
+    "ahead": "ahead of it",
+    "instructions": "Predict, then press play to let go of the ball.",
+    "showForces": "Forces on the ball",
+    "showPlumbLine": "Hanging plumb line",
+    "gravity": "Gravity",
+    "inertialForce": "Inertial force",
+    "graphTitle": "Forward velocity of the ball (m/s)",
+    "landsBehindPattern": "The ball lands {{distance}} m behind the release point. During the fall the train's velocity changes by {{change}} m/s. Over the platform, the ball's forward velocity stays the same.",
+    "landsAheadPattern": "The ball lands {{distance}} m ahead of the release point. During the fall the train's velocity changes by {{change}} m/s. Over the platform, the ball's forward velocity stays the same.",
+    "landsBelow": "The ball lands right below the release point. The train's velocity is steady, so the train and the ball move forward together."
+  },
+  "turntable": {
+    "launchFrom": "Launch the puck from:",
+    "center": "the center, outward",
+    "edge": "the edge, toward the center",
+    "speed": "Launch speed",
+    "question": "On the turntable, it first veers:",
+    "left": "to its left",
+    "straight": "to neither side",
+    "right": "to its right",
+    "instructions": "Predict, then press play to launch the puck.",
+    "showForces": "Forces on the puck",
+    "showMark": "Mark left on the turntable",
+    "noForce": "No horizontal force",
+    "graphTitle": "Speed of the puck (m/s)",
+    "veersRightPattern": "The puck veers to its right, because the turntable turns counterclockwise under it. Seen from the ground, it goes straight at a steady {{speed}} m/s.",
+    "veersLeftPattern": "The puck veers to its left, because the turntable turns clockwise under it. Seen from the ground, it goes straight at a steady {{speed}} m/s.",
+    "goesStraight": "The turntable is at rest, so the puck goes straight in both views."
+  },
+  "target": {
+    "aim": "Aim",
+    "aimPattern": "{{value}}°",
+    "aimNote": "Aim is measured from the direction of the receiver. Positive is counterclockwise.",
+    "speed": "Throw speed",
+    "countedForces": "Predicted path includes:",
+    "instructions": "Aim the predicted path at the receiver, then press play to throw.",
+    "thrower": "Thrower",
+    "receiver": "Receiver",
+    "predictedPath": "Predicted path",
+    "graphTitle": "Distance from the predicted place to the puck (m)",
+    "caught": "Caught!",
+    "missedPattern": "Missed. The puck came no closer than {{distance}} m.",
+    "matched": "It followed the prediction, which included both inertial forces.",
+    "leftOutBoth": "It strayed from the prediction, which left out both inertial forces.",
+    "leftOutCentrifugal": "It strayed from the prediction, which left out the centrifugal force.",
+    "leftOutCoriolis": "It strayed from the prediction, which left out the Coriolis force.",
+    "atRest": "The turntable is at rest, so both inertial forces are zero."
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "resetAllHelp": "Returns this screen to its starting state.",
+      "resetAll": "Screen reset.",
+      "stepBack": "Step Backward",
+      "timePattern": "{{time}} s.",
+      "puckPlacePattern": "Seen from the ground, the puck is at {{groundX}}, {{groundY}} m. Seen from the turntable, it is at {{diskX}}, {{diskY}} m.",
+      "puckWaiting": "The puck is waiting to be launched.",
+      "puckMoving": "The puck is on its way.",
+      "rotationHelp": "Sets how fast the turntable turns. Positive is counterclockwise."
+    },
+    "train": {
       "screenSummary": {
-        "playArea": "The play area shows the main simulation content.",
-        "controlArea": "The control area has a Reset All button that returns the simulation to its starting state.",
-        "interactionHint": "Explore the simulation by interacting with its controls."
+        "playArea": "The play area shows a ball falling inside a train, seen from the platform and seen from the train, with a graph of the ball's forward velocity in both.",
+        "controlArea": "The control area has the train's acceleration and speed, a prediction of where the ball lands, and options to show forces and a plumb line.",
+        "interactionHint": "Predict where the ball lands, then play."
       },
-      "currentDetails": "The simulation is in its initial state.",
+      "currentDetailsPattern": "The train's acceleration is {{acceleration}} m/s² and its speed at the release is {{speed}} m/s. {{state}}",
+      "waiting": "The ball is waiting to be let go.",
+      "falling": "The ball is falling.",
+      "ballPlacePattern": "The ball is {{height}} m above the floor. Since the release it has moved {{platform}} m along the platform and {{train}} m along the train.",
       "controls": {
-        "exampleControl": "Example control",
-        "resetAllHelp": "Returns the simulation to its starting state."
+        "accelerationHelp": "Positive when the train speeds up, negative when it slows down.",
+        "speedHelp": "Sets how fast the train moves when the ball is let go.",
+        "questionHelp": "Your prediction is locked in when the ball is let go.",
+        "showForcesHelp": "Draws gravity in both views, and the inertial force in the train.",
+        "showPlumbLineHelp": "Hangs a weight on a string from the ceiling of the train."
+      }
+    },
+    "turntable": {
+      "screenSummary": {
+        "playArea": "The play area shows a puck sliding across a turntable, seen from the ground and seen from the turntable, with a graph of its speed in both.",
+        "controlArea": "The control area has the rotation, the launch, a prediction of which way the puck veers, and options to show forces and the mark that the puck leaves.",
+        "interactionHint": "Predict which way the puck veers, then play. Then reverse the rotation."
+      },
+      "currentDetailsPattern": "The turntable turns at {{rotation}} revolutions per minute. Positive is counterclockwise. The puck is launched from {{place}}, at {{speed}} m/s. {{state}}",
+      "controls": {
+        "launchFromHelp": "Chooses where the puck starts and which way it heads.",
+        "speedHelp": "Sets the launch speed, as measured on the turntable.",
+        "questionHelp": "Your prediction is locked in when the puck is launched.",
+        "showForcesHelp": "Draws the centrifugal and Coriolis forces seen from the turntable. Seen from the ground there are none.",
+        "showMarkHelp": "Draws the line that an inky puck would leave, in the view from the ground."
+      }
+    },
+    "target": {
+      "screenSummary": {
+        "playArea": "The play area shows two people on a turntable, a thrower and a receiver, seen from the ground and seen from the turntable. A dashed line shows the predicted path of the puck. A graph shows how far the puck strays from it.",
+        "controlArea": "The control area has the rotation, the aim and speed of the throw, and the forces that the prediction includes.",
+        "interactionHint": "Throw straight at the receiver first. Then add forces to the prediction and aim again."
+      },
+      "currentDetailsPattern": "The turntable turns at {{rotation}} revolutions per minute. Positive is counterclockwise. The receiver is at {{x}}, {{y}} m. The aim is {{aim}} degrees from the receiver, at {{speed}} m/s. {{prediction}} {{state}}",
+      "predictionDistancePattern": "The predicted path comes within {{distance}} m of the receiver.",
+      "controls": {
+        "receiverHelp": "Move with the arrow keys. Hold Shift for smaller steps.",
+        "aimHelp": "Turns the throw away from the direction of the receiver.",
+        "speedHelp": "Sets the speed of the throw, as measured on the turntable.",
+        "centrifugalHelp": "Includes the centrifugal force in the predicted path.",
+        "coriolisHelp": "Includes the Coriolis force in the predicted path."
       },
       "responses": {
-        "resetAll": "Simulation reset to its initial state."
+        "receiverMovedPattern": "Receiver at {{x}}, {{y}} m."
       }
     }
   },
   "preferences": {
-    "title": "Simulation",
-    "exampleToggle": "Example Toggle"
+    "title": "Simulation"
   }
 }

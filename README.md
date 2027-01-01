@@ -1,13 +1,15 @@
-# SceneryStack Template
+# Non-Inertial Reference Frames
 
 [![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 
-A reusable SceneryStack simulation template for one or N screens, built with
-[SceneryStack](https://scenerystack.org/), Vite 8, TypeScript 7, and Biome 2.
+Watch the same motion from the ground and from an accelerating train or a turntable, and find out when inertial forces such as the Coriolis force are needed to explain it.
 
 ## Features
 
-- SceneryStack scaffold with model/view separation (`rename` + `scaffold-screens` for one or N screens)
+- **Train** — let go of a ball in a train that speeds up or slows down, predict where it lands, and compare a curved fall with a straight one
+- **Turntable** — slide a puck across a turntable, reverse the rotation, and see which way the Coriolis force bends its path
+- **Target** — throw to someone on the other side of a turntable, and find out which inertial forces the aim has to allow for
+- Two views of the same motion, from the ground and from the moving frame, on one clock with play, pause, step, and slow motion
 - English, Spanish, and French localization via `StringManager`
 - Default and projector color profiles
 - Progressive Web App (installable, offline-capable)
@@ -52,12 +54,9 @@ npm start        # dev server → http://localhost:5173
 | `npm run format` | Auto-format all files |
 | `npm run fix` | Lint + auto-fix |
 | `npm run icons` | Regenerate PNG icons from `public/icons/icon.svg` |
-| `npm run rename` | Sim-level fork/rename (`--id`, `--name`) |
-| `npm run scaffold-screens` | Emit N fleet-named screen packages from `sim-screen/` (`--shared-model` optional) |
 | `npm run release` | `check && lint && check:architecture && build && test`, then version patch + push tags |
 | `npm run clean` | Remove `dist/` |
 
-New sims start at `version: "0.0.0"` in `package.json`. Bump only when cutting a release (for example `npm version patch` and a matching git tag). Keep `name` in kebab-case; it is separate from the SceneryStack sim identifier in `src/init.ts`, which reads its `version` from `package.json`.
 
 ## Tech Stack
 

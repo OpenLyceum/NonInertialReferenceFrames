@@ -12,15 +12,17 @@
 
 import { StringProperty } from "scenerystack/axon";
 import { Tandem } from "scenerystack/tandem";
-// seed:soak-imports:start
-import SimColors from "../../src/SimColors.js";
-import { SimScreen } from "../../src/sim-screen/SimScreen.js";
-// seed:soak-imports:end
+import NonInertialReferenceFramesColors from "../../src/NonInertialReferenceFramesColors.js";
+import { TargetScreen } from "../../src/target/TargetScreen.js";
+import { TrainScreen } from "../../src/train/TrainScreen.js";
+import { TurntableScreen } from "../../src/turntable/TurntableScreen.js";
 import { describeHeadlessSoak } from "../helpers/headlessSoak.js";
 
 describeHeadlessSoak({
-  // seed:soak-screens:start
-  screens: () => [new SimScreen({ name: new StringProperty("Sim"), tandem: Tandem.OPT_OUT })],
-  tracked: () => ({ SimColors }),
-  // seed:soak-screens:end
+  screens: () => [
+    new TrainScreen({ name: new StringProperty("Train"), tandem: Tandem.OPT_OUT }),
+    new TurntableScreen({ name: new StringProperty("Turntable"), tandem: Tandem.OPT_OUT }),
+    new TargetScreen({ name: new StringProperty("Target"), tandem: Tandem.OPT_OUT }),
+  ],
+  tracked: () => ({ NonInertialReferenceFramesColors }),
 });
