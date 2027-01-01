@@ -22,10 +22,6 @@ Non-Inertial Reference Frames (`non-inertial-reference-frames`) has three screen
 | `src/target/model/PredictedPath.ts` | Path with the centrifugal and Coriolis forces each on or off |
 | `src/target/model/Throw.ts` | Catch, closest approach and length of a throw |
 
-## Testing
-
-Run the unit and leak tests with `npm test`, and fuzz with a few seeds: `FUZZ_SEED=n FUZZ_PORT=<free port> npm run test:fuzz:quick`.
-
 ## Accessibility
 
 - On Train and Turntable the result stays out of the panel and the screen summary until the motion is over.
@@ -43,3 +39,7 @@ Run the unit and leak tests with `npm test`, and fuzz with a few seeds: `FUZZ_SE
 ## Compliance carve-outs
 
 None yet.
+
+## Testing
+
+Run the unit and leak tests with `npm test`, and fuzz with a few seeds: `FUZZ_SEED=n FUZZ_PORT=<free port> npm run test:fuzz:quick`.
